@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOKUM LK-8 — Hiç Var Olmamış Efsane Konsol</title>
+<meta name="claude:search" content="LOKUM LK-8, hiç var olmamış 90'lar el konsolu: tarayıcıda çalışan bir fantasy console. İçinde dört hazır oyun var: uzay nişancı, platform, boss savaşı ve kutu itme bulmacası. Anahtarı çevirince arka kapak açılır; piksel çizim, harita, 8-bit müzik ve kural düzenleyiciyle kendi oyununu yapıp PNG kartuş olarak kaydedersin. Retro oyun konsolu, piksel sanat, oyun yapım stüdyosu.">
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="col">
+    <div id="rigwrap">
+      <div id="rig">
+        <section id="front" class="face">
+          <div id="cartpeek" title="Kartuşu çıkar"><canvas width="528" height="604"></canvas></div>
+          <div class="body">
+            <div class="slotmouth"></div>
+            <div class="grid">
+              <div class="side l">
+                <div class="lbl">LK-8</div>
+                <div class="dpad"><button class="u" data-b="2" aria-label="Yukarı"></button><button class="d" data-b="3" aria-label="Aşağı"></button><button class="lf" data-b="0" aria-label="Sol"></button><button class="rt" data-b="1" aria-label="Sağ"></button><i></i></div>
+                <div class="pillw"><button class="pill" data-b="7" aria-label="Select"></button><div class="lbl">SELECT</div></div>
+              </div>
+              <div class="bezel">
+                <div class="glass"><canvas id="screen" width="160" height="120"></canvas><div class="lcd"></div></div>
+                <div class="brandrow"><div class="ledwrap"><div class="led" id="led"></div><small>GÜÇ</small></div><canvas id="logo" class="px"></canvas><small>16 RENK · 4 SES</small></div>
+              </div>
+              <div class="side r">
+                <div class="pillw"><button class="keysw" id="keysw" title="Anahtarı çevir: stüdyo (Tab)"><span class="key"></span></button><div class="lbl">STÜDYO ANAHTARI</div></div>
+                <div class="ab"><button class="b" data-b="5">B</button><button class="a" data-b="4">A</button></div>
+                <div class="pillw"><button class="pill" data-b="6" aria-label="Start"></button><div class="lbl">START</div><div class="spk"></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="back" class="face">
+          <div class="bbody">
+            <div class="inside"><div class="st-head" id="sthead"></div><div class="st-body" id="stbody"></div></div>
+            <div class="lid"><i class="scr" style="left:26px;top:22px"></i><i class="scr" style="right:26px;top:22px"></i><i class="scr" style="left:60px;bottom:30px"></i><i class="scr" style="right:60px;bottom:30px"></i><canvas id="lidlogo" class="px"></canvas><div class="grooves"></div><div class="lbl" style="color:#a8437f">ARKA KAPAK · İÇİNDE OYUN YAPIM STÜDYOSU VAR</div></div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div id="help"><kbd>←↑↓→</kbd> / <kbd>WASD</kbd> yön · <kbd>Z</kbd>/<kbd>Boşluk</kbd> <b>A</b> · <kbd>X</kbd> <b>B</b> · <kbd>Enter</kbd> START · <kbd>Shift</kbd> SELECT · <kbd>Tab</kbd> stüdyo · <kbd>M</kbd> ses · Kartuş PNG'sini konsola sürükle-bırak</div>
+  </div>
+  <aside id="shelf">
+    <h2><canvas id="shelftitle" class="px"></canvas></h2>
+    <div id="shelfscroll"></div>
+    <button class="adrow" id="adrow" hidden><img id="adthumb" alt=""><span><b>1994 DERGİ REKLAMI</b>büyütmek için dokun</span></button>
+    <button class="shbtn" id="btnnew">＋ SIFIRDAN YENİ OYUN</button>
+    <button class="shbtn alt" id="btnopen">KARTUŞ PNG'Sİ AÇ</button>
+    <input type="file" id="file" accept="image/png" hidden>
+    <div style="display:flex;justify-content:center;margin-top:6px"><claude-share></claude-share></div>
+  </aside>
+</div>
+<div id="veil"><canvas id="veiltxt" class="px"></canvas></div>
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+<div id="toast"></div>
+<script>
+/*JS*/
+</script>
+</body>
+</html>

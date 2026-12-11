@@ -1,0 +1,13 @@
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const src = ['01_engine.js', '02_game.js', '10_platform.js', '11_shooter.js', '12_boss.js', '13_puzzle.js', '20_art.js', '21_carts.js'].map(f => fs.readFileSync(path.join(__dirname, '../src', f), 'utf8')).join('\n;\n');
+const ctx = { console, Math, setInterval, clearInterval, module: {} }; vm.createContext(ctx); vm.runInContext(src + '\n;this.LK=LK;', ctx); const LK = ctx.LK, I = LK.I;
+const cart = LK.makeBuiltins().find(c => c.core === 'boss');
+function run(lv, policy, maxF) { const s = { btn: I.btn, btnp: I.btnp, btnr: I.btnr, sfx() { }, music() { }, load: () => 0, save() { }, startLevel: lv }; const g = new LK.cores.boss.Game(cart, s); g.boot(); let f = 0; for (; f < maxF; f++) { I.force(policy(g, f)); g.update(); if (g.state !== 'play') break; } return { st: g.state, f, hp: g.hp, bhp: g.b.hp / g.b.mhp }; }
+const rnd = (g, f) => { const a = []; for (let b = 0; b < 8; b++) a.push(f % 9 ? I.btn(b) : Math.random() < 0.35); a[4] = true; a[5] = Math.random() < 0.02; a[6] = a[7] = false; return a; };
+// basit kaçınma botu: en yakın mermiden uzaklaş, boss'tan orta mesafede dur, ateşe bas
+const dodge = (g, f) => { const p = g.p, a = [0, 0, 0, 0, 1, 0, 0, 0]; let fx = 0, fy = 0; const px = p.x + 3, py = p.y + 3;
+  for (const u of g.bul) { const dx = px - u.x, dy = py - u.y, d = Math.hypot(dx, dy); if (d < 26 && d > 0.01) { const w = (26 - d) / 26; const nx = -u.vy, ny = u.vx; const side = (dx * nx + dy * ny) >= 0 ? 1 : -1; fx += (dx / d * 0.5 + nx * side * 0.08) * w * 3; fy += (dy / d * 0.5 + ny * side * 0.08) * w * 3; } }
+  for (const m of g.min) { const dx = px - m.x, dy = py - m.y, d = Math.hypot(dx, dy); if (d < 24) { fx += dx / d; fy += dy / d; } }
+  const bx = px - g.b.x, by = py - g.b.y, bd = Math.hypot(bx, by) || 1; const want = g.b.tired ? 22 : 44; fx += (bx / bd) * (want - bd) * 0.03; fy += (by / bd) * (want - bd) * 0.03; fx += (80 - px) * 0.004; fy += (70 - py) * 0.004;
+  if (fx < -0.15) a[0] = 1; if (fx > 0.15) a[1] = 1; if (fy < -0.15) a[2] = 1; if (fy > 0.15) a[3] = 1; if (g.b.chg && bd < 40 && f % 3 === 0) a[5] = 1; return a; };
+for (const [name, pol] of [['rastgele', rnd], ['kaçan bot', dodge]]) for (let lv = 0; lv < 3; lv++) { let win = 0, tf = 0, hp = 0, bl = 0; const N = 30; for (let i = 0; i < N; i++) { const r = run(lv, pol, 14000); if (r.st === 'clear') { win++; tf += r.f; hp += r.hp; } else bl += r.bhp; } console.log(name + ' / boss ' + (lv + 1) + ': kazanma ' + win + '/' + N + (win ? ', ort. süre ' + (tf / win / 60).toFixed(0) + ' sn, kalan can ' + (hp / win).toFixed(1) : '') + (N - win ? ', kaybedince boss canı %' + (bl / (N - win) * 100).toFixed(0) : '')); }

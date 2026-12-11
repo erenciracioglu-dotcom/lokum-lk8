@@ -1,0 +1,6 @@
+LOKUM.html
+gorseller/*.png
+gorseller/isler.json
+__pycache__/
+node_modules/
+*.pyc
